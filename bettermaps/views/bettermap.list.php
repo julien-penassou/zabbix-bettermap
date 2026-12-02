@@ -25,6 +25,20 @@ if ($data['can_edit']) {
 	);
 }
 
+$page->addItem(
+	(new CFilter())
+		->setResetUrl((new CUrl('zabbix.php'))->setArgument('action', 'bettermap.list'))
+		->setProfile($data['profileIdx'])
+		->setActiveTab($data['active_tab'])
+		->addVar('action', 'bettermap.list', 'filter_action')
+		->addFilterTab(_('Filter'), [
+			(new CFormList())->addRow(Lang::t('Name'),
+				(new CTextBox('filter_name', $data['filter']['name']))
+					->setWidth(ZBX_TEXTAREA_FILTER_STANDARD_WIDTH)
+			)
+		])
+);
+
 if ($data['error'] !== null) {
 	$page->addItem(makeMessageBox(ZBX_STYLE_MSG_BAD, [['message' => $data['error']]], null, false));
 }
